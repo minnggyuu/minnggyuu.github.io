@@ -458,24 +458,63 @@
     .timeline-item h3 { margin: 0; color: var(--strong); font-size: 17px; line-height: 1.4; }
     .timeline-item p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 
-    .award-grid, .vuln-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .card {
+    #awards, #security { container-type: inline-size; word-break: keep-all; overflow-wrap: anywhere; }
+    #awards { --gold: #936026; --gold-wash: #f6ead6; }
+    [data-theme="dark"] #awards { --gold: #edc27f; --gold-wash: #302920; }
+    #awards .section-title {
+      width: fit-content;
+      padding: 0 0 6px;
+      margin-bottom: 24px;
+      line-height: 1.35;
+      border-bottom: 3px solid var(--accent);
+    }
+    #awards .section-title::before { content: none; }
+    .award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 16px; padding-top: 11px; }
+    .award-grid .card {
       position: relative;
-      padding: 20px;
+      padding: 36px clamp(17px, 3cqw, 26px) clamp(17px, 3cqw, 26px);
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 14px;
       background: var(--panel);
-      box-shadow: 0 5px 18px rgb(31 41 55 / 4%);
-      transition: transform .2s ease, border .2s ease, box-shadow .2s ease;
+      break-inside: avoid;
+    }
+    .award-grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .award-grid h3 { margin: 0; color: var(--strong); font-size: 17px; line-height: 1.43; letter-spacing: -.025em; text-wrap: pretty; }
+    .award-grid p { margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; letter-spacing: -.01em; }
+    .award-rank {
+      position: absolute;
+      top: -16px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 35px;
+      padding: 0 13px 0 10px;
+      border-radius: 7px;
+      background: var(--gold-wash);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .award-rank::before {
+      content: "";
+      width: 22px;
+      height: 18px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v6a6 6 0 1 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    @container (max-width: 625px) {
+      .award-grid { grid-template-columns: 1fr; }
+    }
+    @container (max-width: 450px) {
+      .award-grid .card { padding: 36px 15px 15px; border-radius: 12px; }
+      #awards .section-title, #security .section-title { font-size: 21px; letter-spacing: -.035em; }
+    }
+    @container (max-width: 350px) {
+      #awards .section-title, #security .section-title { font-size: 18px; }
     }
 
-    .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: var(--shadow); }
-    .card h3 { margin: 0 0 8px; color: var(--strong); font-size: 17px; line-height: 1.45; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    /* The rank now leads the card in normal flow, taking over the slot the
-       removed label used to hold. Absolute positioning would overlap the
-       title, which starts at the top of the card. */
-    .award-rank { display: block; margin-bottom: 9px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .vuln-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
     .vuln-card { display: block; text-decoration: none; }
     .vuln-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -484,74 +523,80 @@
     .vuln-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
     .tag { padding: 4px 7px; border-radius: 5px; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 600; }
 
-    .security-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    #security [hidden] { display: none; }
+    .security-tools, .security-filters, .record-search, .entry-vendor { display: flex; align-items: center; }
+    .security-tools { flex-wrap: wrap; gap: 12px 18px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .security-filters { flex-wrap: wrap; gap: 5px 19px; }
     .filter-chip {
-      min-height: 32px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      background: var(--panel);
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 1px;
+      margin-bottom: -1px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: none;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: border .2s ease, color .2s ease, background .2s ease;
     }
-    .filter-chip:hover, .filter-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .filter-icon { width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
-    /* Naver ships its favicon as a finished green tile, so the mark only needs
-       a rounded clip. CVE ships a bare purple glyph, so it gets a brand tile
-       and the glyph is knocked out to white to match Naver's weight. */
-    .naver-icon {
-      width: 20px;
-      height: 20px;
+    .filter-chip:hover, .filter-chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: currentColor; }
+    .filter-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .filter-chip small, .entry-vendor small { font: 11px var(--mono); }
+    .filter-chip small { opacity: .85; }
+    .record-search { flex: 0 1 188px; gap: 8px; color: var(--muted); }
+    .record-search:focus-within { box-shadow: inset 0 -2px var(--accent); }
+    .record-search svg { width: 17px; height: 17px; flex: none; }
+    .record-search input { width: 100%; min-width: 0; padding: 10px 0; border: 0; background: none; color: var(--strong); font: 13px var(--sans); }
+    .record-search input::placeholder { color: var(--muted); }
+    .record-search input:focus-visible { outline: 0; }
+    .security-entries { margin: 2px 0 4px; }
+    .program-group {
       display: grid;
-      place-items: center;
-      flex: 0 0 20px;
-      border-radius: 5px;
-      overflow: hidden;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 20px;
+      padding: 17px 2px;
+      border-bottom: 1px solid var(--line);
+      break-inside: avoid;
     }
-    .naver-icon.small { width: 16px; height: 16px; flex-basis: 16px; border-radius: 4px; }
-    .naver-icon img { width: 100%; height: 100%; display: block; }
+    .entry-vendor { align-self: start; min-height: 32px; gap: 10px; font: 550 14px/1.5 var(--sans); }
+    .entry-vendor small { color: var(--muted); }
+    .entry-vendor img { width: 19px; height: 19px; border-radius: 5px; object-fit: contain; }
+    .entry-cve-mark { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 5px; background: #514379; }
+    .entry-cve-mark img { width: 13px; height: 13px; border-radius: 0; filter: brightness(0) invert(1); }
+    .program-ids { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 2px 12px; }
+    .program-ids code { display: flex; align-items: center; min-height: 32px; color: var(--strong); font: 500 13px/1.5 var(--mono); letter-spacing: -.015em; white-space: nowrap; }
+    .program-ids code:hover { color: var(--accent); }
+    .record-count { display: block; padding: 2px 0; color: var(--muted); font: 13px var(--mono); }
+    .no-match { margin: 8px 0; padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
-    .filter-cve, .entry-cve-mark {
-      display: grid;
-      place-items: center;
-      border-radius: 5px;
-      background: #362d55;
-      overflow: hidden;
+    @container (max-width: 775px) {
+      .security-tools { gap: 4px; border: 0; }
+      .record-search { flex-basis: 100%; order: -1; border-bottom: 1px solid var(--line); }
+      .security-filters { flex: 1; gap: 5px 14px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .filter-chip { font-size: 13px; gap: 5px; min-height: 40px; }
+      .program-group { grid-template-columns: 135px minmax(0, 1fr); gap: 10px; }
     }
-    .filter-cve { width: 16px; height: 16px; flex: 0 0 16px; border-radius: 4px; }
-    .filter-cve img { width: 11px; height: 11px; display: block; filter: brightness(0) invert(1); }
-
-    .security-entries { display: grid; gap: 9px; }
-    .security-entry {
-      display: grid;
-      grid-template-columns: 126px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 16px;
-      min-height: 72px;
-      padding: 14px 18px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--panel);
-      transition: border .2s ease, transform .2s ease;
+    @container (max-width: 565px) {
+      .security-filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 7px; border: 0; }
+      .filter-chip { font-size: 12px; padding: 0; margin: 0; border-bottom-color: var(--line); white-space: nowrap; gap: 4px; }
+      .filter-chip small { font-size: 10px; }
+      .security-entries { margin: 10px 0 12px; }
+      .entry-vendor { font-size: 13px; gap: 8px; }
+      .program-group { grid-template-columns: 1fr; gap: 7px; padding: 12px 0; }
+      .program-ids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+      .program-ids code { font-size: 12px; }
     }
-    .security-entry:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transform: translateY(-1px); }
-    .security-entry[hidden] { display: none; }
-    .entry-vendor { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 600; }
-    .vendor-icon { width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain; }
-    .entry-cve-mark { width: 20px; height: 20px; flex: 0 0 20px; }
-    /* Mattermost ships its favicon as a finished blue disc with a white mark. */
-    .mattermost-icon { width: 20px; height: 20px; flex: 0 0 20px; display: block; }
-    .mattermost-icon.small { width: 16px; height: 16px; flex-basis: 16px; }
-    .mattermost-icon img { width: 100%; height: 100%; display: block; }
-    .entry-cve-mark img { width: 14px; height: 14px; display: block; filter: brightness(0) invert(1); }
-    .entry-id { color: var(--strong); font-family: var(--mono); font-size: 13px; font-weight: 600; }
-    .entry-type { padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    @container (max-width: 335px) {
+      .filter-chip { font-size: 11px; }
+      .filter-chip small { font-size: 9px; }
+    }
+    @media print {
+      .security-tools, .record-count { display: none; }
+    }
 
     .project-list { border-top: 1px solid var(--line); }
     .project-link {
@@ -631,9 +676,7 @@
       .handle { margin-top: 9px; }
       .role { font-size: 13px; }
       .profile-copy, .highlights, .socials { grid-column: 1 / -1; }
-      .award-grid, .vuln-grid { grid-template-columns: 1fr; }
-      .security-entry { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 13px; }
-      .entry-type { display: none; }
+      .vuln-grid { grid-template-columns: 1fr; }
       .contact-card { align-items: flex-start; flex-direction: column; }
       .fixed-button .button-label { display: none; }
       .fixed-button { width: 24px; justify-content: center; padding: 0; }
@@ -802,41 +845,70 @@
     </section>
 
     <section id="security" class="reveal">
-      <h2 class="section-title">CVE & Bug Bounty</h2>
-      <div class="security-filters" role="toolbar" aria-label="Filter security records">
-        <button class="filter-chip active" type="button" data-filter="all">All</button>
-        <button class="filter-chip" type="button" data-filter="cve"><span class="filter-cve"><img src="static/icons/cve.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>CVE</button>
-        <button class="filter-chip" type="button" data-filter="naver"><span class="naver-icon small"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</button>
-        <button class="filter-chip" type="button" data-filter="toss"><img class="filter-icon" src="static/icons/toss.png" alt="" width="96" height="96" loading="lazy" decoding="async">Toss</button>
-        <button class="filter-chip" type="button" data-filter="mattermost"><span class="mattermost-icon small"><img src="static/icons/mattermost.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span>Mattermost</button>
+      <h2 class="section-title">CVE &amp; Bug Bounty</h2>
+      <div class="security-tools">
+        <div class="security-filters" role="group" aria-label="Filter security records">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All <small></small></button>
+          <button class="filter-chip" type="button" data-filter="bounty" aria-pressed="false">Bug Bounty <small></small></button>
+          <button class="filter-chip" type="button" data-filter="cve" aria-pressed="false">CVE <small></small></button>
+          <button class="filter-chip" type="button" data-filter="naver" aria-pressed="false">Naver <small></small></button>
+          <button class="filter-chip" type="button" data-filter="toss" aria-pressed="false">Toss <small></small></button>
+          <button class="filter-chip" type="button" data-filter="mattermost" aria-pressed="false">Mattermost <small></small></button>
+        </div>
+        <label class="record-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="Search ID or program" aria-label="Search ID or program" autocomplete="off">
+        </label>
       </div>
       <div class="security-entries">
-        <article class="security-entry" data-vendor="cve"><div class="entry-vendor"><span class="entry-cve-mark"><img src="static/icons/cve.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>CVE</div><div class="entry-id">CVE-2025-57298</div><span class="entry-type">CVE</span></article>
-        <article class="security-entry" data-vendor="cve"><div class="entry-vendor"><span class="entry-cve-mark"><img src="static/icons/cve.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>CVE</div><div class="entry-id">CVE-2026-25527</div><span class="entry-type">CVE</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0209</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0210</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0211</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0225</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0292</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0329</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0335</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0345</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0405</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0432</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0492</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0493</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0537</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0649</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0650</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0657</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0704</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0711</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0732</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0748</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="naver"><div class="entry-vendor"><span class="naver-icon"><img src="static/icons/naver.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span>Naver</div><div class="entry-id">NBB-2026-0753</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="toss"><div class="entry-vendor"><img class="vendor-icon" src="static/icons/toss.png" alt="" width="96" height="96" loading="lazy" decoding="async">Toss</div><div class="entry-id">TBB-26296</div><span class="entry-type">Bug Bounty</span></article>
-        <article class="security-entry" data-vendor="mattermost"><div class="entry-vendor"><span class="mattermost-icon"><img src="static/icons/mattermost.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span>Mattermost</div><div class="entry-id">4de9fee7</div><span class="entry-type">Bug Bounty</span></article>
+        <div class="program-group" data-vendor="cve">
+          <div class="entry-vendor"><span class="entry-cve-mark"><img src="static/icons/cve.svg" width="19" height="19" alt=""></span>CVE <small></small></div>
+          <div class="program-ids">
+            <code>CVE-2025-57298</code>
+            <code>CVE-2026-25527</code>
+          </div>
+        </div>
+        <div class="program-group" data-vendor="naver">
+          <div class="entry-vendor"><img src="static/icons/naver.png" width="19" height="19" alt="">Naver <small></small></div>
+          <div class="program-ids">
+            <code>NBB-2026-0209</code>
+            <code>NBB-2026-0210</code>
+            <code>NBB-2026-0211</code>
+            <code>NBB-2026-0225</code>
+            <code>NBB-2026-0292</code>
+            <code>NBB-2026-0329</code>
+            <code>NBB-2026-0335</code>
+            <code>NBB-2026-0345</code>
+            <code>NBB-2026-0405</code>
+            <code>NBB-2026-0432</code>
+            <code>NBB-2026-0492</code>
+            <code>NBB-2026-0493</code>
+            <code>NBB-2026-0537</code>
+            <code>NBB-2026-0649</code>
+            <code>NBB-2026-0650</code>
+            <code>NBB-2026-0657</code>
+            <code>NBB-2026-0704</code>
+            <code>NBB-2026-0711</code>
+            <code>NBB-2026-0732</code>
+            <code>NBB-2026-0748</code>
+            <code>NBB-2026-0753</code>
+          </div>
+        </div>
+        <div class="program-group" data-vendor="toss">
+          <div class="entry-vendor"><img src="static/icons/toss.png" width="19" height="19" alt="">Toss <small></small></div>
+          <div class="program-ids">
+            <code>TBB-26296</code>
+          </div>
+        </div>
+        <div class="program-group" data-vendor="mattermost">
+          <div class="entry-vendor"><img src="static/icons/mattermost.svg" width="19" height="19" alt="">Mattermost <small></small></div>
+          <div class="program-ids">
+            <code>4de9fee7</code>
+          </div>
+        </div>
+        <p class="no-match" hidden>No matching records</p>
       </div>
+      <output class="record-count" aria-live="polite"></output>
     </section>
 
     <footer>minnggyuu © <span id="year">2026</span></footer>
@@ -2408,17 +2480,55 @@
     }, { threshold: .08 });
     document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
-    const filterButtons = [...document.querySelectorAll(".filter-chip")];
-    const securityEntries = [...document.querySelectorAll(".security-entry")];
-    filterButtons.forEach((button) => {
+    const filterButtons = document.querySelectorAll("#security [data-filter]");
+    const search = document.querySelector(".record-search input");
+    const recordCount = document.querySelector(".record-count");
+    const noMatch = document.querySelector(".no-match");
+    const programs = [...document.querySelectorAll(".program-group")].map(group => ({
+      group,
+      vendor: group.dataset.vendor,
+      count: group.querySelector("small"),
+      records: group.querySelectorAll("code")
+    }));
+
+    function matchesGroup(vendor, filter) {
+      return filter === "all" || filter === vendor || (filter === "bounty" && vendor !== "cve");
+    }
+
+    function filterRecords(printAll = false) {
+      const filter = printAll ? "all" : document.querySelector('.filter-chip[aria-pressed="true"]').dataset.filter;
+      const query = printAll ? "" : search.value.trim().toLowerCase();
+      let total = 0;
+      for (const { group, vendor, count, records } of programs) {
+        const included = matchesGroup(vendor, filter);
+        const label = vendor === "cve" ? vendor : vendor + " bug bounty";
+        let visible = 0;
+        for (const record of records) {
+          record.hidden = !included || !(record.textContent.toLowerCase() + " " + label).includes(query);
+          if (!record.hidden) visible++;
+        }
+        group.hidden = visible === 0;
+        count.textContent = visible;
+        total += visible;
+      }
+      noMatch.hidden = total !== 0;
+      recordCount.textContent = total ? `1–${total} / ${total}` : "0 / 0";
+    }
+
+    for (const button of filterButtons) {
+      button.querySelector("small").textContent = programs
+        .filter(({ vendor }) => matchesGroup(vendor, button.dataset.filter))
+        .reduce((sum, { records }) => sum + records.length, 0);
       button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach((item) => item.classList.toggle("active", item === button));
-        securityEntries.forEach((entry) => {
-          entry.hidden = filter !== "all" && entry.dataset.vendor !== filter;
-        });
+        filterButtons.forEach(item => item.setAttribute("aria-pressed", item === button));
+        search.value = "";
+        filterRecords();
       });
-    });
+    }
+    search.addEventListener("input", () => filterRecords());
+    window.addEventListener("beforeprint", () => filterRecords(true));
+    window.addEventListener("afterprint", () => filterRecords());
+    filterRecords();
 
     const bgmToggle = document.getElementById("bgmToggle");
     const bgmIcon = document.getElementById("bgmIcon");
