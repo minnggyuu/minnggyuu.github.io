@@ -570,7 +570,7 @@
     .program-ids { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 2px 12px; }
     .program-ids code { display: flex; align-items: center; min-height: 32px; color: var(--strong); font: 500 13px/1.5 var(--mono); letter-spacing: -.015em; white-space: nowrap; }
     .program-ids code:hover { color: var(--accent); }
-    .record-count { display: block; padding: 2px 0; color: var(--muted); font: 13px var(--mono); }
+    .search-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .no-match { margin: 8px 0; padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
     @container (max-width: 775px) {
@@ -595,7 +595,7 @@
       .filter-chip small { font-size: 9px; }
     }
     @media print {
-      .security-tools, .record-count { display: none; }
+      .security-tools { display: none; }
     }
 
     .project-list { border-top: 1px solid var(--line); }
@@ -859,6 +859,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
           <input type="search" placeholder="Search ID or program" aria-label="Search ID or program" autocomplete="off">
         </label>
+        <span class="search-status" role="status"></span>
       </div>
       <div class="security-entries">
         <div class="program-group" data-vendor="cve">
@@ -908,7 +909,6 @@
         </div>
         <p class="no-match" hidden>No matching records</p>
       </div>
-      <output class="record-count" aria-live="polite"></output>
     </section>
 
     <footer>minnggyuu © <span id="year">2026</span></footer>
@@ -2482,7 +2482,7 @@
 
     const filterButtons = document.querySelectorAll("#security [data-filter]");
     const search = document.querySelector(".record-search input");
-    const recordCount = document.querySelector(".record-count");
+    const searchStatus = document.querySelector(".search-status");
     const noMatch = document.querySelector(".no-match");
     const programs = [...document.querySelectorAll(".program-group")].map(group => ({
       group,
@@ -2512,7 +2512,7 @@
         total += visible;
       }
       noMatch.hidden = total !== 0;
-      recordCount.textContent = total ? `1–${total} / ${total}` : "0 / 0";
+      searchStatus.textContent = `${total} matching ${total === 1 ? "record" : "records"}`;
     }
 
     for (const button of filterButtons) {
